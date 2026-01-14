@@ -1,0 +1,44 @@
+    <div class="max-w-md w-full bg-white p-8 rounded-lg shadow-md">
+        <h2 class="mb-6 text-center text-2xl font-semibold text-gray-900">Create your account</h2>
+        <form (submit)="onSubmit($event)" class="space-y-4" novalidate>
+            <div>
+                <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+                <input id="username" [field]="registerForm.username" type="text" 
+                             class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                             placeholder="johndoe" />
+                <app-error-messages [control]="registerForm.username()"></app-error-messages>
+            </div>
+
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
+                <input id="email" [field]="registerForm.email" type="email"
+                             class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                             placeholder="you@example.com" />
+                <app-error-messages [control]="registerForm.email()"></app-error-messages>
+            </div>
+
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                <input id="password" [field]="registerForm.password" type="password"
+                             class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                             placeholder="••••••••" />
+                <app-error-messages [control]="registerForm.password()"></app-error-messages>
+            </div>
+
+            <div>
+                <label for="confirm-password" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+                <input id="confirm-password" [field]="registerForm.confirmPassword" type="password"
+                             class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                             placeholder="••••••••" />
+                <app-error-messages [control]="registerForm.confirmPassword()"></app-error-messages>
+            </div>
+
+            <div>
+                <button appButton [disabled]="registerForm().invalid()" type="submit" size="lg" class="w-full">Sign Up</button>
+            </div>
+              <p class="text-sm text-center text-slate-500 mt-4">
+        Do you have an account?
+        <a routerLink="/login" class="text-slate-500 font-medium underline"> Login </a>
+      </p>
+        </form>
+    </div>
